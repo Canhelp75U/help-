@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can I Help U — Dossiers d'études, Services & Apport d'affaires local</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            200: '#A7F3D0',
+                            600: '#0B6B4F',
+                            700: '#08523C',
+                            800: '#06402F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased selection:bg-forest-100 selection:text-forest-800">
+
+    <!-- ===================================================================== -->
+    <!-- BARRE DE NAVIGATION FIXE + SÉLECTEUR DE 3 LOGOS EN TÊTE              -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Marque / Logo actif ("Can I Help U") -->
+            <a href="#" id="activeBrandLink" class="flex items-center gap-2.5 group shrink-0">
+                <!-- Logo 1 par défaut : Emblème Cible & Main -->
+                <span id="brandLogoSvgWrapper" class="w-9 h-9 rounded-xl bg-forest-600 text-white flex items-center justify-center shadow-xs group-hover:bg-forest-700 transition">
+                    <svg id="brandLogoSvg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" stroke-opacity="0.35"></circle>
+                        <path d="M12 7v5l3 2"></path>
+                        <path d="M8.5 16.5L12 19l3.5-2.5"></path>
+                    </svg>
+                </span>
+                <div class="flex flex-col leading-none">
+                    <span class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight">Can I Help U</span>
+                    <span id="brandLogoCaption" class="text-[10px] font-semibold uppercase tracking-wider text-forest-600">Logo 1 • Cible &amp; Main</span>
+                </div>
+            </a>
+
+            <!-- 3 Propositions de logos cliquables directement en tête -->
+            <div class="hidden xl:flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200/80" role="group" aria-label="Choisir un logo">
+                <button type="button" data-logo-option="1" onclick="selectBrandLogo(1)" class="logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-forest-700 shadow-xs flex items-center gap-1.5 transition cursor-pointer" title="Logo 1 : Emblème Cible & Main">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 7v5l3 2"></path>
+                    </svg>
+                    <span>Logo 1</span>
+                </button>
+                <button type="button" data-logo-option="2" onclick="selectBrandLogo(2)" class="logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer" title="Logo 2 : Monogramme CIHU">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                        <path d="M9 9h6v6H9z"></path>
+                    </svg>
+                    <span>Logo 2</span>
+                </button>
+                <button type="button" data-logo-option="3" onclick="selectBrandLogo(3)" class="logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer" title="Logo 3 : Ligne Claire Radar">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 12a8 8 0 0 1 16 0"></path>
+                        <path d="M8 12a4 4 0 0 1 8 0"></path>
+                        <circle cx="12" cy="16" r="2"></circle>
+                    </svg>
+                    <span>Logo 3</span>
+                </button>
+            </div>
+
+            <!-- Liens de navigation (Desktop) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="#services" class="hover:text-forest-600 transition">Services</a>
+                <a href="#proximite" class="hover:text-forest-600 transition">Proximité</a>
+                <a href="#radar-affaires" class="hover:text-forest-600 transition flex items-center gap-1.5">
+                    <span>Radar Bons Plans</span>
+                    <span class="w-2 h-2 rounded-full bg-forest-600"></span>
+                </a>
+                <a href="#fonctionnement" class="hover:text-forest-600 transition">Étapes</a>
+                <a href="#tarifs" class="hover:text-forest-600 transition">Tarifs</a>
+            </nav>
+
+            <!-- Bouton d'action rapide + Menu mobile -->
+            <div class="flex items-center gap-2">
+                <a href="#contact" class="inline-flex items-center gap-2 bg-forest-600 hover:bg-forest-700 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-xs transition">
+                    <span>Me contacter</span>
+                </a>
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition">
+                    <i class="ph-bold ph-list text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barre mobile / tablette pour tester les 3 logos en tête -->
+        <div class="xl:hidden bg-slate-50/90 border-t border-slate-200/70 px-4 py-2 flex items-center justify-between gap-2 overflow-x-auto">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 shrink-0">3 Logos au choix :</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-logo-option="1" onclick="selectBrandLogo(1)" class="logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-forest-700 border border-forest-200 shadow-2xs transition cursor-pointer">
+                    1. Cible &amp; Main
+                </button>
+                <button type="button" data-logo-option="2" onclick="selectBrandLogo(2)" class="logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 transition cursor-pointer">
+                    2. CIHU
+                </button>
+                <button type="button" data-logo-option="3" onclick="selectBrandLogo(3)" class="logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 transition cursor-pointer">
+                    3. Radar
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu déroulant Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-2">
+            <a href="#services" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Services</a>
+            <a href="#proximite" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Aide & Proximité</a>
+            <a href="#radar-affaires" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-forest-700 bg-forest-50">Radar Bons Plans & Commissions</a>
+            <a href="#fonctionnement" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Fonctionnement</a>
+            <a href="#tarifs" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Tarifs</a>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO SECTION (EN-TÊTE)                                             -->
+    <!-- ===================================================================== -->
+    <section class="bg-white py-14 sm:py-20 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Colonne Gauche : Accroche et boutons -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 border border-forest-200/80 text-forest-700 text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full bg-forest-600"></span>
+                        <span>Dossiers d'études, services rémunérés & mise en relation</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                        Vos dossiers d'études et vos coups de main du quotidien, pris en main
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        <strong>Can I Help U</strong> vous accompagne du <strong>lundi au samedi de 09h à 19h</strong> pour monter vos dossiers d'études ou démarches, résoudre vos blocages informatiques et trouver le bon intervenant local.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-forest-600 hover:bg-forest-700 text-white text-sm font-semibold px-6 py-3.5 rounded-xl shadow-sm transition">
+                            <span>Décrire mon besoin</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                        <a href="#radar-affaires" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-semibold px-6 py-3.5 rounded-xl transition">
+                            <span>Radar Bons Plans (Forfait 10–20 €)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Carte Checklist Interactive -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-200/50 p-6 sm:p-7">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-forest-600">Checklist interactive</span>
+                            <span id="checklistProgressText" class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">3 / 5 prêts</span>
+                        </div>
+                        <h2 class="text-lg font-bold text-slate-900 mb-3">Votre dossier prêt avant le dépôt</h2>
+
+                        <!-- Barre de progression -->
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+                            <div id="checklistProgressBar" class="h-full bg-forest-600 transition-all duration-300 rounded-full" style="width: 60%;"></div>
+                        </div>
+
+                        <!-- Liste de cases à cocher -->
+                        <div id="heroChecklist" class="divide-y divide-slate-100">
+                            <label class="flex items-center gap-3.5 py-3 cursor-pointer group">
+                                <input type="checkbox" checked onchange="updateChecklist()" class="hero-check w-5 h-5 rounded-md border-slate-300 text-forest-600 focus:ring-forest-600 accent-[#0B6B4F] cursor-pointer">
+                                <span class="text-sm font-medium text-slate-800 group-hover:text-forest-700 transition">Dossier d'études / inscription scolaire</span>
+                            </label>
+                            <label class="flex items-center gap-3.5 py-3 cursor-pointer group">
+                                <input type="checkbox" checked onchange="updateChecklist()" class="hero-check w-5 h-5 rounded-md border-slate-300 text-forest-600 focus:ring-forest-600 accent-[#0B6B4F] cursor-pointer">
+                                <span class="text-sm font-medium text-slate-800 group-hover:text-forest-700 transition">Justificatifs administratifs (CAF, logement, bourse)</span>
+                            </label>
+                            <label class="flex items-center gap-3.5 py-3 cursor-pointer group">
+                                <input type="checkbox" checked onchange="updateChecklist()" class="hero-check w-5 h-5 rounded-md border-slate-300 text-forest-600 focus:ring-forest-600 accent-[#0B6B4F] cursor-pointer">
+                                <span class="text-sm font-medium text-slate-800 group-hover:text-forest-700 transition">Documents scannés, fusionnés et compressés en PDF</span>
+                            </label>
+                            <label class="flex items-center gap-3.5 py-3 cursor-pointer group">
+                                <input type="checkbox" onchange="updateChecklist()" class="hero-check w-5 h-5 rounded-md border-slate-300 text-forest-600 focus:ring-forest-600 accent-[#0B6B4F] cursor-pointer">
+                                <span class="text-sm font-medium text-slate-800 group-hover:text-forest-700 transition">Configuration poste informatique / messagerie</span>
+                            </label>
+                            <label class="flex items-center gap-3.5 py-3 cursor-pointer group">
+                                <input type="checkbox" onchange="updateChecklist()" class="hero-check w-5 h-5 rounded-md border-slate-300 text-forest-600 focus:ring-forest-600 accent-[#0B6B4F] cursor-pointer">
+                                <span class="text-sm font-medium text-slate-800 group-hover:text-forest-700 transition">Validation finale avant envoi officiel</span>
+                            </label>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                            <span id="checklistStatusHint">Il vous manque encore quelques éléments ?</span>
+                            <button onclick="selectServiceAndScroll('Pack complet dossier études & démarches (25 €)')" class="font-semibold text-forest-600 hover:text-forest-700 underline cursor-pointer">
+                                Se faire aider →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. SECTION « CE QUE JE FAIS POUR VOUS » (6 SERVICES RÉMUNÉRÉS)        -->
+    <!-- ===================================================================== -->
+    <section id="services" class="bg-slate-50 py-16 sm:py-20 border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+                    Ce que je fais pour vous
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Des prestations directes, claires et tarifées à l'avance pour débloquer vos dossiers scolaires, vos démarches en ligne et vos besoins informatiques.
+                </p>
+            </div>
+
+            <!-- Grille de 6 cartes de prestations rémunérées -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-forest-600/50 hover:shadow-md transition">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-forest-600 mb-2">
+                            Études & Scolarité
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2.5">Dossiers d'études</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Constitution, vérification des pièces et mise en page complète de vos dossiers d'inscription scolaire, demandes de bourses, logement étudiant ou Parcoursup.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Dossier d\'études / inscription (15 €)')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-forest-50 text-slate-800 hover:text-forest-700 border border-slate-200 hover:border-forest-200 text-xs font-semibold transition flex items-center justify-between cursor-pointer">
+                        <span>Commander (15 €)</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-forest-600/50 hover:shadow-md transition">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-forest-600 mb-2">
+                            Démarches & Papiers
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2.5">Aide administrative</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Accompagnement pas-à-pas pour vos dossiers CAF, préfecture, carte grise, assurance, courriers officiels et téléprocédures complexes.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Aide administrative & démarches en ligne (15 €)')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-forest-50 text-slate-800 hover:text-forest-700 border border-slate-200 hover:border-forest-200 text-xs font-semibold transition flex items-center justify-between cursor-pointer">
+                        <span>Commander (15 €)</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-forest-600/50 hover:shadow-md transition">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-forest-600 mb-2">
+                            Assistance Technique
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2.5">Dépannage informatique</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Nettoyage et accélération d'ordinateur lent, installation de logiciels, configuration d'imprimante, boîte mail et résolution de pannes courantes.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Dépannage informatique & configuration (20 €)')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-forest-50 text-slate-800 hover:text-forest-700 border border-slate-200 hover:border-forest-200 text-xs font-semibold transition flex items-center justify-between cursor-pointer">
+                        <span>Commander (20 €)</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-forest-600/50 hover:shadow-md transition">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-forest-600 mb-2">
+                            Numérisation & Bureautique
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2.5">Gestion de fichiers & PDF</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Scan haute qualité, fusion de plusieurs justificatifs en un seul PDF, compression de taille de fichier et mise en page propre sur Word ou Excel.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Numérisation, mise en page & fichiers PDF (10 €)')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-forest-50 text-slate-800 hover:text-forest-700 border border-slate-200 hover:border-forest-200 text-xs font-semibold transition flex items-center justify-between cursor-pointer">
+                        <span>Commander (10 €)</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 5 (remplacé : Montage & Mise en page de dossiers — sans aide aux devoirs) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-forest-600/50 hover:shadow-md transition">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-forest-600 mb-2">
+                            Organisation &amp; Dossiers
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2.5">Préparation de dossiers complets</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Classement chronologique, vérification des pièces demandées, rédaction de courriers de présentation et mise en forme propre prête à déposer.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Pack complet dossier études & démarches (25 €)')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-forest-50 text-slate-800 hover:text-forest-700 border border-slate-200 hover:border-forest-200 text-xs font-semibold transition flex items-center justify-between cursor-pointer">
+                        <span>Commander (25 €)</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-forest-600/50 hover:shadow-md transition">
+                    <div>
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-forest-600 mb-2">
+                            Apport d'affaires & Réseau
+                        </span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2.5">Mise en relation ciblée</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            Recherche rapide d'un prestataire de confiance (bricolage, déménagement, ménage, cours) ou mise en contact avec un client qualifié près de chez vous.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Mise en relation prestataire / client qualifié')" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-forest-50 text-slate-800 hover:text-forest-700 border border-slate-200 hover:border-forest-200 text-xs font-semibold transition flex items-center justify-between cursor-pointer">
+                        <span>Demander une mise en relation</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. SECTION « SERVICES DE PROXIMITÉ & COUPS DE MAIN RÉMUNÉRÉS »        -->
+    <!-- ===================================================================== -->
+    <section id="proximite" class="bg-white py-16 sm:py-20 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-forest-600 mb-2">
+                    Prestations Locales & Commissions
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+                    Services de proximité & coups de main rémunérés
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Que vous ayez besoin d'une intervention directe ou d'une mise en relation rapide avec un intervenant disponible dans votre quartier, chaque prestation est cadrée et rémunérée en toute transparence.
+                </p>
+            </div>
+
+            <!-- 2 Grandes cartes d'offres de proximité -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Carte 1 : Dossiers d'études, démarches & fichiers (sans aide aux devoirs) -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-7 sm:p-8 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <h3 class="text-xl font-bold text-slate-900">Dossiers d'études &amp; démarches</h3>
+                            <span class="w-10 h-10 rounded-xl bg-forest-50 text-forest-600 flex items-center justify-center shrink-0">
+                                <i class="ph-duotone ph-folder-notch-open text-2xl"></i>
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Un accompagnement structuré pour constituer, vérifier et mettre en forme vos dossiers d'inscription, bourses, logement ou démarches en ligne.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-bold ph-check text-forest-600 mt-0.5 shrink-0"></i>
+                                <span>Vérification complète de la liste des pièces demandées</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-bold ph-check text-forest-600 mt-0.5 shrink-0"></i>
+                                <span>Scan, fusion et compression de vos justificatifs en PDF</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-bold ph-check text-forest-600 mt-0.5 shrink-0"></i>
+                                <span>Rédaction claire des lettres accompagnant le dossier</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-bold ph-check text-forest-600 mt-0.5 shrink-0"></i>
+                                <span>Disponible du lundi au samedi de 09h à 19h</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-2xl font-extrabold text-slate-900">Dès 10 €</span>
+                            <span class="block text-xs text-slate-500">Lun–Sam 09h–19h • Tarifs variables dim. &amp; fériés</span>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Dossier d\'études / inscription (15 €)')" class="inline-flex items-center gap-2 bg-forest-600 hover:bg-forest-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer">
+                            <span>Préparer mon dossier</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Carte 2 : Petits services, bricolage & dépannage -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-7 sm:p-8 shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <h3 class="text-xl font-bold text-slate-900">Petits services & coups de main</h3>
+                            <span class="w-10 h-10 rounded-xl bg-forest-50 text-forest-600 flex items-center justify-center shrink-0">
+                                <i class="ph-duotone ph-wrench text-2xl"></i>
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Besoin d'un coup de main ponctuel à la maison ou d'un prestataire réactif repéré sur notre réseau local ? Intervention rapide sur devis clair.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-bold ph-check text-forest-600 mt-0.5 shrink-0"></i>
+                                <span>Montage de meubles en kit, pose d'étagères, tringles et petits travaux</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-bold ph-check text-forest-600 mt-0.5 shrink-0"></i>
+                                <span>Aide au déménagement, manutention, débarras ou transport local</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-bold ph-check text-forest-600 mt-0.5 shrink-0"></i>
+                                <span>Installation box internet, TV, smartphone et équipement connecté</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="ph-bold ph-check text-forest-600 mt-0.5 shrink-0"></i>
+                                <span>Mise en relation immédiate avec des voisins équipés et disponibles</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+                        <div>
+                            <span class="text-2xl font-extrabold text-slate-900">Dès 20 €</span>
+                            <span class="block text-xs text-slate-500">Lun–Sam 09h–19h • Tarifs variables dim. &amp; fériés</span>
+                        </div>
+                        <button onclick="selectServiceAndScroll('Petits services & coup de main rémunéré (dès 20 €)')" class="inline-flex items-center gap-2 bg-forest-600 hover:bg-forest-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer">
+                            <span>Demander un coup de main</span>
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="mt-6 text-xs text-slate-500">
+                * Horaires standards : du lundi au samedi de 09h à 19h. Les tarifs varient le dimanche et les jours fériés.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. RADAR DE BONS PLANS & APPORT D'AFFAIRES (FORFAIT 10–20 €)          -->
+    <!-- ===================================================================== -->
+    <section id="radar-affaires" class="bg-slate-50 py-16 sm:py-20 border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- En-tête de section + KPIs de commissions (Forfait 10–20 €) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-100/80 text-forest-800 text-xs font-bold uppercase tracking-wider">
+                        <i class="ph-bold ph-radar"></i>
+                        <span>Nextdoor • AlloVoisins • Leboncoin • Forfait 10–20 €</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                        Radar de Bons Plans &amp; Apport d'Affaires
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Repérez les demandes publiées sur <strong>Nextdoor</strong>, <strong>AlloVoisins</strong> et <strong>Leboncoin</strong>, envoyez un message d'approche prêt à copier-coller, et percevez une commission forfaitaire de <strong>10 € à 20 €</strong> sur chaque apport d'affaires conclu.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <button onclick="openRadarModal()" class="inline-flex items-center gap-2 bg-forest-600 hover:bg-forest-700 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-xs transition cursor-pointer">
+                            <i class="ph-bold ph-plus"></i>
+                            <span>Ajouter un bon plan repéré</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tableau de bord des commissions forfaitaires (10–20 €) -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Pistes actives</span>
+                        <div class="flex items-baseline gap-2">
+                            <span id="kpiActiveCount" class="text-2xl font-extrabold text-slate-900">0</span>
+                            <span class="text-xs text-slate-500">opportunités</span>
+                        </div>
+                        <span class="block text-[11px] text-slate-500 mt-1.5">Repérées ou en discussion</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-600 mb-1">Commissions potentielles</span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="kpiPotentialComm" class="text-2xl font-extrabold text-slate-900">0 €</span>
+                        </div>
+                        <span class="block text-[11px] text-slate-500 mt-1.5">Forfait 10–20 € / piste</span>
+                    </div>
+
+                    <div class="bg-forest-600 text-white rounded-2xl border border-forest-700 p-4 sm:p-5 shadow-xs">
+                        <span class="block text-[11px] font-bold uppercase tracking-wider text-forest-100 mb-1">Commissions encaissées</span>
+                        <div class="flex items-baseline gap-1">
+                            <span id="kpiEarnedComm" class="text-2xl font-extrabold text-white">0 €</span>
+                        </div>
+                        <span class="block text-[11px] text-forest-100 mt-1.5">Forfaits 10–20 € validés</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Raccourcis rapides vers les 3 plateformes sources -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                    <i class="ph-duotone ph-magnifying-glass text-forest-600 text-base"></i>
+                    <span>Chasser des demandes en direct sur :</span>
+                </span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="https://fr.nextdoor.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold transition">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Ouvrir Nextdoor</span>
+                        <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                    <a href="https://www.allovoisins.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-semibold transition">
+                        <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                        <span>Ouvrir AlloVoisins</span>
+                        <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                    <a href="https://www.leboncoin.fr/c/services" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-semibold transition">
+                        <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                        <span>Ouvrir Leboncoin Services</span>
+                        <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Conteneur principal du Radar -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                
+                <!-- Barre de filtres par plateforme + statut + recherche -->
+                <div class="p-4 sm:p-6 border-b border-slate-200 bg-slate-50/70 space-y-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        
+                        <!-- Filtres par plateforme source -->
+                        <div class="flex flex-wrap items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl self-start">
+                            <button type="button" data-platform="all" onclick="setPlatformFilter('all')" class="plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer">
+                                Toutes (<span id="cntPlatAll">0</span>)
+                            </button>
+                            <button type="button" data-platform="Nextdoor" onclick="setPlatformFilter('Nextdoor')" class="plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span>Nextdoor (<span id="cntPlatNextdoor">0</span>)</span>
+                            </button>
+                            <button type="button" data-platform="AlloVoisins" onclick="setPlatformFilter('AlloVoisins')" class="plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                                <span>AlloVoisins (<span id="cntPlatAllo">0</span>)</span>
+                            </button>
+                            <button type="button" data-platform="Leboncoin" onclick="setPlatformFilter('Leboncoin')" class="plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+                                <span>Leboncoin (<span id="cntPlatLbc">0</span>)</span>
+                            </button>
+                        </div>
+
+                        <!-- Filtre statut + Recherche -->
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                            <select id="statusFilterSelect" onchange="renderRadarList()" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:border-forest-600">
+                                <option value="all">Tous les statuts</option>
+                                <option value="Repéré">Statut : Repéré</option>
+                                <option value="Contacté">Statut : Contacté</option>
+                                <option value="En cours">Statut : En cours</option>
+                                <option value="Commission encaissée">Statut : Commission encaissée</option>
+                            </select>
+
+                            <div class="relative w-full sm:w-64">
+                                <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input 
+                                    type="text" 
+                                    id="radarSearchInput" 
+                                    oninput="renderRadarList()" 
+                                    placeholder="Mot-clé, catégorie, quartier..." 
+                                    class="w-full pl-8 pr-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-forest-600"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Liste des opportunités / bons plans -->
+                <div id="radarListContainer" class="divide-y divide-slate-100">
+                    <!-- Injecté dynamiquement par JavaScript -->
+                </div>
+
+                <!-- État vide -->
+                <div id="radarEmptyState" class="hidden p-12 text-center">
+                    <p class="text-sm font-semibold text-slate-800 mb-1">Aucun bon plan ne correspond à ces filtres</p>
+                    <p class="text-xs text-slate-500 mb-4">Ajoutez une nouvelle opportunité repérée sur Nextdoor, AlloVoisins ou Leboncoin.</p>
+                    <button onclick="resetRadarFilters()" class="text-xs font-semibold text-forest-600 hover:text-forest-700 underline cursor-pointer">
+                        Afficher toutes les opportunités
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. SECTION « TARIFS » (PRESTATIONS FACTURABLES & FORFAIT 10–20 €)    -->
+    <!-- ===================================================================== -->
+    <section id="tarifs" class="bg-slate-50 py-16 sm:py-20 border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+                    Tarifs &amp; Apport d'affaires
+                </h2>
+                <p class="text-slate-600 text-base leading-relaxed">
+                    Disponibilités standards : <strong>du lundi au samedi de 09h à 19h</strong>. Les tarifs varient le dimanche et les jours fériés. L'apport d'affaires est proposé au <strong>forfait de 10 € à 20 €</strong>.
+                </p>
+            </div>
+
+            <!-- Tableau des tarifs -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="px-6 py-3.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <span>Prestation ou Apport d'affaires (Lun–Sam 09h–19h)</span>
+                    <span>Tarif / Forfait</span>
+                </div>
+
+                <div class="divide-y divide-slate-100" id="pricingTableBody">
+                    <!-- Ligne 1 -->
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Dossier d'études / inscription scolaire</span>
+                            <span class="block text-xs text-slate-500">Constitution complète, vérification des pièces et mise en page PDF</span>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <span class="font-bold text-slate-900 text-base">15 €</span>
+                            <button onclick="selectServiceAndScroll('Dossier d\'études / inscription (15 €)')" class="px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-600 text-forest-700 hover:text-white text-xs font-semibold transition cursor-pointer">
+                                Sélectionner
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 2 -->
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Aide administrative &amp; démarches en ligne</span>
+                            <span class="block text-xs text-slate-500">Dossiers CAF, bourse, logement, préfecture ou courriers officiels</span>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <span class="font-bold text-slate-900 text-base">15 €</span>
+                            <button onclick="selectServiceAndScroll('Aide administrative & démarches en ligne (15 €)')" class="px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-600 text-forest-700 hover:text-white text-xs font-semibold transition cursor-pointer">
+                                Sélectionner
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 3 -->
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Numérisation, mise en page &amp; fichiers PDF</span>
+                            <span class="block text-xs text-slate-500">Scan, fusion, compression de documents et mise en forme bureautique</span>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <span class="font-bold text-slate-900 text-base">10 €</span>
+                            <button onclick="selectServiceAndScroll('Numérisation, mise en page & fichiers PDF (10 €)')" class="px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-600 text-forest-700 hover:text-white text-xs font-semibold transition cursor-pointer">
+                                Sélectionner
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 4 -->
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-forest-50/30 hover:bg-forest-50/60 transition">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-semibold text-slate-900 text-sm sm:text-base">Pack complet dossier études &amp; démarches</span>
+                                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-forest-100 text-forest-700">Complet</span>
+                            </div>
+                            <span class="block text-xs text-slate-500">Montage intégral + numérisation + relecture et dépôt guidé</span>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <span class="font-bold text-forest-700 text-base">25 €</span>
+                            <button onclick="selectServiceAndScroll('Pack complet dossier études & démarches (25 €)')" class="px-3 py-1.5 rounded-lg bg-forest-600 hover:bg-forest-700 text-white text-xs font-semibold transition cursor-pointer">
+                                Sélectionner
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 5 -->
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Dépannage informatique &amp; configuration (1h)</span>
+                            <span class="block text-xs text-slate-500">Nettoyage PC, logiciels, imprimante, messagerie et assistance numérique</span>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <span class="font-bold text-slate-900 text-base">20 €</span>
+                            <button onclick="selectServiceAndScroll('Dépannage informatique & configuration (20 €)')" class="px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-600 text-forest-700 hover:text-white text-xs font-semibold transition cursor-pointer">
+                                Sélectionner
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 6 -->
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Petits services &amp; coup de main rémunéré</span>
+                            <span class="block text-xs text-slate-500">Montage de meubles, petit bricolage, manutention ou aide ponctuelle</span>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <span class="font-bold text-slate-900 text-base">Dès 20 €</span>
+                            <button onclick="selectServiceAndScroll('Petits services & coup de main rémunéré (dès 20 €)')" class="px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-600 text-forest-700 hover:text-white text-xs font-semibold transition cursor-pointer">
+                                Sélectionner
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ligne 7 : Apport d'affaires estrictement au forfait 10–20 € -->
+                    <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition">
+                        <div>
+                            <span class="font-semibold text-slate-900 text-sm sm:text-base">Apport d'affaires &amp; mise en relation qualifiée</span>
+                            <span class="block text-xs text-slate-500">Commission forfaitaire sur mise en relation conclue (Nextdoor, AlloVoisins, Leboncoin)</span>
+                        </div>
+                        <div class="flex items-center justify-between sm:justify-end gap-4">
+                            <span class="font-bold text-forest-700 text-base">Forfait 10–20 €</span>
+                            <button onclick="selectServiceAndScroll('Apport d\'affaires & mise en relation (forfait 10–20 €)')" class="px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-600 text-forest-700 hover:text-white text-xs font-semibold transition cursor-pointer">
+                                Sélectionner
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-6 py-3.5 bg-amber-50/70 border-t border-amber-200/70 text-xs text-amber-900 font-medium">
+                    À noter : Disponibilités du lundi au samedi de 09h à 19h. Les tarifs varient le dimanche et les jours fériés.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. SECTION « ME CONTACTER » & FOOTER                                  -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="bg-white py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Colonne Gauche : Formulaire interactif complet -->
+                <div class="lg:col-span-7">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+                        Me contacter
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed mb-8">
+                        Besoin d'un dossier d'études, d'un dépannage informatique, d'un coup de main ou d'un apport d'affaires ? Écrivez à <a href="mailto:canhelpu75@outlook.fr" class="font-semibold text-forest-700 underline">canhelpu75@outlook.fr</a> ou remplissez le formulaire ci-dessous.
+                    </p>
+
+                    <form id="mainContactForm" onsubmit="handleMainContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="contactName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Votre nom ou prénom *</label>
+                                <input type="text" id="contactName" required placeholder="Ex: Camille Martin" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-forest-600 focus:ring-2 focus:ring-forest-600/15 transition">
+                            </div>
+                            <div>
+                                <label for="contactInfo" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email ou téléphone *</label>
+                                <input type="text" id="contactInfo" required placeholder="camille@email.fr / 06..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-forest-600 focus:ring-2 focus:ring-forest-600/15 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contactService" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Prestation souhaitée</label>
+                            <select id="contactService" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-forest-600 focus:ring-2 focus:ring-forest-600/15 transition">
+                                <option value="Demande générale / Renseignement">Choisir une prestation (optionnel)</option>
+                                <option value="Dossier d'études / inscription (15 €)">Dossier d'études / inscription (15 €)</option>
+                                <option value="Aide administrative & démarches en ligne (15 €)">Aide administrative &amp; démarches en ligne (15 €)</option>
+                                <option value="Numérisation, mise en page & fichiers PDF (10 €)">Numérisation, mise en page &amp; fichiers PDF (10 €)</option>
+                                <option value="Pack complet dossier études & démarches (25 €)">Pack complet dossier études &amp; démarches (25 €)</option>
+                                <option value="Dépannage informatique & configuration (20 €)">Dépannage informatique &amp; configuration (20 €)</option>
+                                <option value="Petits services & coup de main rémunéré (dès 20 €)">Petits services &amp; coup de main rémunéré (dès 20 €)</option>
+                                <option value="Apport d'affaires & mise en relation (forfait 10–20 €)">Apport d'affaires &amp; mise en relation (forfait 10–20 €)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="contactMessage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Description de votre besoin *</label>
+                            <textarea id="contactMessage" rows="4" required placeholder="Précisez votre demande, votre quartier ou votre créneau (lun–sam 09h–19h, ou dimanche/férié)..." class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-forest-600 focus:ring-2 focus:ring-forest-600/15 transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="inline-flex items-center justify-center gap-2 bg-forest-600 hover:bg-forest-700 text-white text-sm font-semibold px-6 py-3.5 rounded-xl shadow-sm transition cursor-pointer">
+                            <i class="ph-bold ph-paper-plane-right"></i>
+                            <span>Envoyer ma demande</span>
+                        </button>
+                    </form>
+
+                    <!-- Confirmation immédiate d'envoi -->
+                    <div id="mainContactSuccess" class="hidden mt-6 bg-forest-50 border border-forest-200 rounded-2xl p-6">
+                        <div class="flex items-start gap-3.5">
+                            <i class="ph-fill ph-check-circle text-2xl text-forest-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-base">Demande envoyée avec succès !</h3>
+                                <p class="text-sm text-slate-700 mt-1 leading-relaxed">
+                                    Merci <span id="confirmSenderName" class="font-semibold"></span>, votre message concernant <span id="confirmServiceName" class="font-semibold text-forest-700"></span> a bien été enregistré pour <strong>canhelpu75@outlook.fr</strong>. Je reviens vers vous du lundi au samedi de 09h à 19h.
+                                </p>
+                                <button onclick="resetMainContactForm()" class="mt-4 text-xs font-semibold text-forest-700 hover:text-forest-800 underline cursor-pointer">
+                                    Envoyer un autre message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Droite : Encadré récapitulatif des coordonnées -->
+                <div class="lg:col-span-5 lg:mt-14">
+                    <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Email direct</span>
+                            <a href="mailto:canhelpu75@outlook.fr" class="text-base font-bold text-slate-900 hover:text-forest-600 transition flex items-center gap-2 break-all">
+                                <i class="ph-duotone ph-envelope-simple text-forest-600 text-xl shrink-0"></i>
+                                <span>canhelpu75@outlook.fr</span>
+                            </a>
+                        </div>
+
+                        <div class="pt-5 border-t border-slate-200/80">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Disponibilités</span>
+                            <div class="flex items-start gap-2.5 mt-1">
+                                <i class="ph-duotone ph-clock text-forest-600 text-xl shrink-0 mt-0.5"></i>
+                                <div class="text-sm text-slate-700 leading-relaxed">
+                                    <strong class="font-bold text-slate-900 block">Lundi au samedi de 09h à 19h</strong>
+                                    <span>Intervention locale ou à distance (visio / téléphone / fichiers).</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-5 border-t border-slate-200/80">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Dimanche &amp; jours fériés</span>
+                            <div class="flex items-start gap-2.5 mt-1">
+                                <i class="ph-duotone ph-calendar-star text-forest-600 text-xl shrink-0 mt-0.5"></i>
+                                <div class="text-sm text-slate-700 leading-relaxed">
+                                    <strong class="font-bold text-slate-900 block">Tarifs variables le dimanche et les jours fériés</strong>
+                                    <span>Selon la nature de la demande et l'urgence de l'intervention.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SOBRE -->
+    <footer class="bg-white border-t border-slate-200 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-3">
+                <span class="font-bold text-slate-800">Can I Help U</span>
+                <span>•</span>
+                <span>Lun–Sam 09h–19h • canhelpu75@outlook.fr</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="openLegalModal()" class="hover:text-slate-800 underline cursor-pointer">Mentions légales</button>
+                <span>© 2026 Can I Help U. Tous droits réservés.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE 1 : AJOUTER UN BON PLAN REPÉRÉ (FORFAIT 10–20 €)               -->
+    <!-- ===================================================================== -->
+    <div id="radarModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeRadarModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+                <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="text-base font-bold text-slate-900">Ajouter un bon plan / apport d'affaires</h3>
+                    <button onclick="closeRadarModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition cursor-pointer">
+                        <i class="ph-bold ph-x text-lg"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="handleNewRadarDeal(event)" class="p-6 space-y-4">
+                    <!-- Choix de la plateforme source -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Plateforme source *</label>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="dealPlatform" value="Nextdoor" checked class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-emerald-600 peer-checked:bg-emerald-50/70 text-center transition">
+                                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mb-1"></span>
+                                    <span class="block text-xs font-bold text-slate-900">Nextdoor</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="dealPlatform" value="AlloVoisins" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-sky-600 peer-checked:bg-sky-50/70 text-center transition">
+                                    <span class="inline-block w-2 h-2 rounded-full bg-sky-500 mb-1"></span>
+                                    <span class="block text-xs font-bold text-slate-900">AlloVoisins</span>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="dealPlatform" value="Leboncoin" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-slate-200 peer-checked:border-orange-500 peer-checked:bg-orange-50/70 text-center transition">
+                                    <span class="inline-block w-2 h-2 rounded-full bg-orange-500 mb-1"></span>
+                                    <span class="block text-xs font-bold text-slate-900">Leboncoin</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Catégorie *</label>
+                            <select id="dealCategory" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-forest-600">
+                                <option value="Bricolage & Montage">Bricolage &amp; Montage</option>
+                                <option value="Dépannage Informatique">Dépannage Informatique</option>
+                                <option value="Déménagement & Manutention">Déménagement &amp; Manutention</option>
+                                <option value="Dossier & Administratif">Dossier &amp; Administratif</option>
+                                <option value="Jardinage & Entretien">Jardinage &amp; Entretien</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Quartier / Ville *</label>
+                            <input type="text" id="dealLocation" required placeholder="Ex: Paris / Centre-ville" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-forest-600">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Titre de la demande repérée *</label>
+                        <input type="text" id="dealTitle" required placeholder="Ex: Montage dressing 3 portes + fixation murale" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-forest-600">
+                    </div>
+
+                    <!-- Forfait apport d'affaires strictement entre 10 € et 20 € -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Budget estimé client (€) *</label>
+                                <input type="number" id="dealBudget" min="0" step="1" value="80" required class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-semibold focus:outline-none focus:border-forest-600">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Forfait apport d'affaires (10–20 €) *</label>
+                                <select id="dealCommForfait" onchange="previewModalCommission()" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm font-bold text-forest-700 focus:outline-none focus:border-forest-600">
+                                    <option value="10">Forfait 10 €</option>
+                                    <option value="15" selected>Forfait 15 €</option>
+                                    <option value="20">Forfait 20 €</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-200/80">
+                            <span class="text-slate-600">Commission forfaitaire retenue :</span>
+                            <span id="modalCommPreview" class="font-extrabold text-forest-700 text-sm">15 €</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Lien annonce ou pseudo du demandeur</label>
+                        <input type="text" id="dealLink" placeholder="Ex: https://... ou Pseudo voisin (Marc D.)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-forest-600">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Notes / Détails du besoin *</label>
+                        <textarea id="dealDesc" rows="2" required placeholder="Détails utiles pour préparer le message d'approche..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-forest-600"></textarea>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex justify-end gap-2.5">
+                        <button type="button" onclick="closeRadarModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition cursor-pointer">Annuler</button>
+                        <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-forest-600 hover:bg-forest-700 text-white transition cursor-pointer">Enregistrer dans le radar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE 2 : MESSAGE D'APPROCHE PRÊT À COPIER-COLLER                    -->
+    <!-- ===================================================================== -->
+    <div id="pitchModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closePitchModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+                <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i class="ph-duotone ph-chat-teardrop-text text-forest-600 text-xl"></i>
+                        <h3 class="text-base font-bold text-slate-900">Message d'approche prêt à envoyer</h3>
+                    </div>
+                    <button onclick="closePitchModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition cursor-pointer">
+                        <i class="ph-bold ph-x text-lg"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+                        <div>
+                            <span id="pitchPlatformBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider mb-0.5"></span>
+                            <h4 id="pitchDealTitle" class="font-bold text-slate-900 text-sm"></h4>
+                        </div>
+                        <span id="pitchCommBadge" class="text-xs font-extrabold text-forest-700 bg-forest-50 border border-forest-200 px-2.5 py-1 rounded-lg"></span>
+                    </div>
+
+                    <!-- Choix de l'angle : Direct ou Apport d'affaires -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Angle du message</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btnAngleDirect" onclick="switchPitchAngle('direct')" class="py-2 px-3 rounded-lg text-xs font-bold bg-forest-600 text-white transition cursor-pointer">
+                                Intervention directe (100 % pour moi)
+                            </button>
+                            <button type="button" id="btnAngleBroker" onclick="switchPitchAngle('broker')" class="py-2 px-3 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                                Mise en relation (Apport d'affaires)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="pitchTextarea" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Texte personnalisable</label>
+                        <textarea id="pitchTextarea" rows="6" class="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 leading-relaxed focus:bg-white focus:outline-none focus:border-forest-600"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="copyPitchAndMarkContacted()" class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-forest-600 hover:bg-forest-700 text-white text-sm font-semibold shadow-xs transition cursor-pointer">
+                            <i class="ph-bold ph-copy"></i>
+                            <span>Copier & passer en « Contacté »</span>
+                        </button>
+                        <a id="pitchExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-semibold transition">
+                            <span>Ouvrir la plateforme</span>
+                            <i class="ph-bold ph-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE 3 : MENTIONS LÉGALES                                           -->
+    <!-- ===================================================================== -->
+    <div id="legalModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeLegalModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4">
+            <div class="relative w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h3 class="font-bold text-slate-900">Mentions légales & Fonctionnement</h3>
+                    <button onclick="closeLegalModal()" class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"><i class="ph-bold ph-x"></i></button>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    <strong>Can I Help U</strong> est une plateforme dédiée aux dossiers d'études, démarches administratives, dépannage informatique, petits services et apport d'affaires local (forfait 10–20 €). Contact : <strong>canhelpu75@outlook.fr</strong>.
+                </p>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Disponibilités : du lundi au samedi de 09h à 19h. Les tarifs varient le dimanche et les jours fériés. Les données du radar sont sauvegardées localement dans votre navigateur (`localStorage`).
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+            <i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>
+            <span id="toastText">Action enregistrée</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT JAVASCRIPT                                                     -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY_RADAR = 'canihelpu_radar_deals_v3';
+        const STORAGE_KEY_LOGO = 'canihelpu_active_logo_v1';
+
+        // Configuration des 3 logos sélectionnables en tête
+        const LOGO_CONFIGS = {
+            1: {
+                caption: 'Logo 1 • Cible & Main',
+                toast: 'Logo 1 (« Cible & Main ») activé en tête.',
+                svg: `<svg id="brandLogoSvg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke-opacity="0.35"></circle>
+                    <path d="M12 7v5l3 2"></path>
+                    <path d="M8.5 16.5L12 19l3.5-2.5"></path>
+                </svg>`
+            },
+            2: {
+                caption: 'Logo 2 • Monogramme CIHU',
+                toast: 'Logo 2 (« Monogramme CIHU ») activé en tête.',
+                svg: `<svg id="brandLogoSvg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                    <path d="M14.5 9.5a3 3 0 1 0 0 5"></path>
+                    <path d="M9.5 9v6"></path>
+                </svg>`
+            },
+            3: {
+                caption: 'Logo 3 • Ligne Claire Radar',
+                toast: 'Logo 3 (« Ligne Claire Radar ») activé en tête.',
+                svg: `<svg id="brandLogoSvg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 11.5a7.5 7.5 0 0 1 15 0"></path>
+                    <path d="M8 11.5a4 4 0 0 1 8 0"></path>
+                    <circle cx="12" cy="16.5" r="2"></circle>
+                </svg>`
+            }
+        };
+
+        // Opportunités initiales repérées sur Nextdoor, AlloVoisins et Leboncoin (forfaits 10–20 € uniquement)
+        const DEFAULT_DEALS = [
+            {
+                id: 'd1',
+                platform: 'Nextdoor',
+                category: 'Bricolage & Montage',
+                title: 'Montage d’une armoire dressing 3 portes + fixation murale',
+                description: 'Voisin du quartier cherche un intervenant disponible du lundi au samedi (09h–19h) pour monter un dressing.',
+                location: 'Quartier Saint-Jean',
+                budget: 90,
+                commForfait: 20,
+                status: 'Repéré',
+                link: 'https://fr.nextdoor.com/',
+                contactRef: 'Voisin Marc D. (Nextdoor)',
+                timeLabel: 'Repéré il y a 1h'
+            },
+            {
+                id: 'd2',
+                platform: 'AlloVoisins',
+                category: 'Dépannage Informatique',
+                title: 'Configuration imprimante Wi-Fi + nettoyage PC portable très lent',
+                description: 'Particulier cherche une intervention d’environ 1h30 pour remettre en route son ordinateur et son scanner.',
+                location: 'Centre-ville',
+                budget: 50,
+                commForfait: 15,
+                status: 'Contacté',
+                link: 'https://www.allovoisins.com/',
+                contactRef: 'Demande #AV-4829 (Sylvie L.)',
+                timeLabel: 'Repéré aujourd’hui'
+            },
+            {
+                id: 'd3',
+                platform: 'Leboncoin',
+                category: 'Déménagement & Manutention',
+                title: 'Besoin de 2 personnes avec utilitaire pour déménager un studio',
+                description: 'Annonce publiée dans la rubrique Services : transport de 15 cartons, un lit et un bureau à 4 km.',
+                location: 'Quartier Gare',
+                budget: 140,
+                commForfait: 20,
+                status: 'En cours',
+                link: 'https://www.leboncoin.fr/c/services',
+                contactRef: 'Annonce LBC — Thomas R.',
+                timeLabel: 'Hier'
+            },
+            {
+                id: 'd4',
+                platform: 'AlloVoisins',
+                category: 'Dossier & Administratif',
+                title: 'Constitution dossier logement + numérisation justificatifs PDF',
+                description: 'Demande d’accompagnement pour rassembler, scanner et compresser l’ensemble des pièces locatives.',
+                location: 'Quartier Les Lilas',
+                budget: 35,
+                commForfait: 10,
+                status: 'Commission encaissée',
+                link: 'https://www.allovoisins.com/',
+                contactRef: 'Famille Perrin (AlloVoisins)',
+                timeLabel: 'Clôturé cette semaine'
+            },
+            {
+                id: 'd5',
+                platform: 'Leboncoin',
+                category: 'Bricolage & Montage',
+                title: 'Pose de tringles à rideaux et étagères murales dans un appartement',
+                description: 'Demande locale pour pose propre avec perceuse et niveau laser.',
+                location: 'Secteur République',
+                budget: 60,
+                commForfait: 15,
+                status: 'Repéré',
+                link: 'https://www.leboncoin.fr/c/services',
+                contactRef: 'Annonce LBC — Nadia K.',
+                timeLabel: 'Il y a 3h'
+            }
+        ];
+
+        let radarDeals = [];
+        let activePlatformFilter = 'all';
+        let currentPitchDealId = null;
+        let currentPitchAngle = 'direct';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initBrandLogo();
+            loadRadarDeals();
+            updateChecklist();
+            renderRadarList();
+            previewModalCommission();
+        });
+
+        // Sélection des 3 logos en tête
+        function initBrandLogo() {
+            let savedLogo = 1;
+            try {
+                const val = Number(localStorage.getItem(STORAGE_KEY_LOGO));
+                if (LOGO_CONFIGS[val]) savedLogo = val;
+            } catch (e) {
+                savedLogo = 1;
+            }
+            applyBrandLogo(savedLogo, false);
+        }
+
+        function selectBrandLogo(logoId) {
+            try {
+                localStorage.setItem(STORAGE_KEY_LOGO, String(logoId));
+            } catch (e) {
+                console.error(e);
+            }
+            applyBrandLogo(logoId, true);
+        }
+
+        function applyBrandLogo(logoId, notify) {
+            const cfg = LOGO_CONFIGS[logoId] || LOGO_CONFIGS[1];
+            document.getElementById('brandLogoSvgWrapper').innerHTML = cfg.svg;
+            document.getElementById('brandLogoCaption').textContent = cfg.caption;
+
+            document.querySelectorAll('.logo-opt-btn').forEach(btn => {
+                const isSelected = Number(btn.dataset.logoOption) === Number(logoId);
+                if (btn.closest('.xl\\:flex')) {
+                    btn.className = isSelected
+                        ? 'logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-forest-700 shadow-xs flex items-center gap-1.5 transition cursor-pointer'
+                        : 'logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1.5 transition cursor-pointer';
+                } else {
+                    btn.className = isSelected
+                        ? 'logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-forest-700 border border-forest-200 shadow-2xs transition cursor-pointer'
+                        : 'logo-opt-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 transition cursor-pointer';
+                }
+            });
+
+            if (notify) {
+                showToast(cfg.toast);
+            }
+        }
+
+        // Menu mobile
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // 1. Checklist interactive du Hero
+        function updateChecklist() {
+            const checkboxes = document.querySelectorAll('.hero-check');
+            const total = checkboxes.length;
+            let checkedCount = 0;
+
+            checkboxes.forEach(cb => {
+                const labelText = cb.nextElementSibling;
+                if (cb.checked) {
+                    checkedCount++;
+                    labelText.classList.add('line-through', 'text-slate-400');
+                    labelText.classList.remove('text-slate-800');
+                } else {
+                    labelText.classList.remove('line-through', 'text-slate-400');
+                    labelText.classList.add('text-slate-800');
+                }
+            });
+
+            const pct = Math.round((checkedCount / total) * 100);
+            document.getElementById('checklistProgressText').textContent = `${checkedCount} / ${total} prêts`;
+            document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+
+            const hint = document.getElementById('checklistStatusHint');
+            if (checkedCount === total) {
+                hint.textContent = 'Votre dossier est complet ! Besoin d’une relecture ?';
+            } else {
+                hint.textContent = `Il reste ${total - checkedCount} élément(s) à finaliser.`;
+            }
+        }
+
+        // Sélection rapide d'un service depuis les cartes ou le tableau des tarifs
+        function selectServiceAndScroll(serviceLabel) {
+            const select = document.getElementById('contactService');
+            let matched = false;
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === serviceLabel) {
+                    select.selectedIndex = i;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) {
+                const opt = new Option(serviceLabel, serviceLabel, true, true);
+                select.add(opt);
+            }
+
+            const contactSection = document.getElementById('contact');
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            showToast(`Prestation sélectionnée : ${serviceLabel}`);
+        }
+
+        // 4. Gestion du Radar de Bons Plans & Apport d'Affaires
+        function loadRadarDeals() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_RADAR);
+                radarDeals = saved ? JSON.parse(saved) : [...DEFAULT_DEALS];
+            } catch (e) {
+                radarDeals = [...DEFAULT_DEALS];
+            }
+        }
+
+        function saveRadarDeals() {
+            try {
+                localStorage.setItem(STORAGE_KEY_RADAR, JSON.stringify(radarDeals));
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function computeDealCommission(deal) {
+            const raw = Number(deal.commForfait);
+            if (!Number.isNaN(raw) && raw >= 10 && raw <= 20) {
+                return Math.round(raw);
+            }
+            return 15;
+        }
+
+        function updateKPIsAndCounts() {
+            // Compteurs par plateforme
+            document.getElementById('cntPlatAll').textContent = radarDeals.length;
+            document.getElementById('cntPlatNextdoor').textContent = radarDeals.filter(d => d.platform === 'Nextdoor').length;
+            document.getElementById('cntPlatAllo').textContent = radarDeals.filter(d => d.platform === 'AlloVoisins').length;
+            document.getElementById('cntPlatLbc').textContent = radarDeals.filter(d => d.platform === 'Leboncoin').length;
+
+            // Calculs financiers
+            let activeCount = 0;
+            let potentialComm = 0;
+            let earnedComm = 0;
+
+            radarDeals.forEach(deal => {
+                const comm = computeDealCommission(deal);
+                if (deal.status === 'Commission encaissée') {
+                    earnedComm += comm;
+                } else {
+                    activeCount++;
+                    potentialComm += comm;
+                }
+            });
+
+            document.getElementById('kpiActiveCount').textContent = activeCount;
+            document.getElementById('kpiPotentialComm').textContent = `${potentialComm} €`;
+            document.getElementById('kpiEarnedComm').textContent = `${earnedComm} €`;
+        }
+
+        function setPlatformFilter(platform) {
+            activePlatformFilter = platform;
+            document.querySelectorAll('.plat-filter-btn').forEach(btn => {
+                if (btn.dataset.platform === platform) {
+                    btn.className = 'plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-xs transition cursor-pointer flex items-center gap-1.5';
+                } else {
+                    btn.className = 'plat-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer flex items-center gap-1.5';
+                }
+            });
+            renderRadarList();
+        }
+
+        function resetRadarFilters() {
+            document.getElementById('radarSearchInput').value = '';
+            document.getElementById('statusFilterSelect').value = 'all';
+            setPlatformFilter('all');
+        }
+
+        function getPlatformBadgeHTML(platform) {
+            if (platform === 'Nextdoor') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200/90">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Nextdoor
+                </span>`;
+            }
+            if (platform === 'AlloVoisins') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-sky-50 text-sky-800 border border-sky-200/90">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>AlloVoisins
+                </span>`;
+            }
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-orange-50 text-orange-800 border border-orange-200/90">
+                <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>Leboncoin
+            </span>`;
+        }
+
+        function getStatusSelectStyle(status) {
+            if (status === 'Commission encaissée') return 'bg-forest-50 text-forest-800 border-forest-300 font-bold';
+            if (status === 'En cours') return 'bg-amber-50 text-amber-800 border-amber-300 font-semibold';
+            if (status === 'Contacté') return 'bg-sky-50 text-sky-800 border-sky-300 font-semibold';
+            return 'bg-slate-100 text-slate-700 border-slate-200 font-semibold';
+        }
+
+        function renderRadarList() {
+            updateKPIsAndCounts();
+
+            const statusFilter = document.getElementById('statusFilterSelect').value;
+            const query = document.getElementById('radarSearchInput').value.trim().toLowerCase();
+
+            const filtered = radarDeals.filter(deal => {
+                if (activePlatformFilter !== 'all' && deal.platform !== activePlatformFilter) return false;
+                if (statusFilter !== 'all' && deal.status !== statusFilter) return false;
+                if (query) {
+                    const haystack = `${deal.title} ${deal.description} ${deal.category} ${deal.location} ${deal.contactRef}`.toLowerCase();
+                    if (!haystack.includes(query)) return false;
+                }
+                return true;
+            });
+
+            const container = document.getElementById('radarListContainer');
+            const emptyState = document.getElementById('radarEmptyState');
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = filtered.map(deal => {
+                const commAmount = computeDealCommission(deal);
+
+                return `
+                    <div class="p-5 sm:p-6 hover:bg-slate-50/70 transition flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        
+                        <!-- Informations sur l'opportunité -->
+                        <div class="space-y-2 max-w-2xl">
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${getPlatformBadgeHTML(deal.platform)}
+                                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">
+                                    ${escapeHTML(deal.category)}
+                                </span>
+                                <span class="text-xs text-slate-500 flex items-center gap-1">
+                                    <i class="ph-fill ph-map-pin text-slate-400"></i>
+                                    ${escapeHTML(deal.location)}
+                                </span>
+                                <span class="text-xs text-slate-400">• ${escapeHTML(deal.timeLabel)}</span>
+                            </div>
+
+                            <h3 class="text-base font-bold text-slate-900">${escapeHTML(deal.title)}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(deal.description)}</p>
+
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 pt-0.5">
+                                <span>Source : <strong class="text-slate-700">${escapeHTML(deal.contactRef || deal.platform)}</strong></span>
+                                <span>Budget estimé : <strong class="text-slate-800">${deal.budget} €</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Bloc Forfait Commission (10–20 €) + Changement de statut + Bouton Message d'approche -->
+                        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-3 shrink-0 border-t lg:border-t-0 pt-3 lg:pt-0 border-slate-100">
+                            
+                            <!-- Gain forfaitaire & Sélecteur de statut -->
+                            <div class="flex items-center gap-2.5">
+                                <div class="text-left sm:text-right">
+                                    <span class="block text-base font-extrabold text-forest-700">+${commAmount} €</span>
+                                    <span class="block text-[10px] text-slate-400">Forfait 10–20 €</span>
+                                </div>
+
+                                <select onchange="updateDealStatus('${deal.id}', this.value)" aria-label="Statut de la piste" class="px-2.5 py-1.5 rounded-lg border text-xs cursor-pointer focus:outline-none ${getStatusSelectStyle(deal.status)}">
+                                    <option value="Repéré" ${deal.status === 'Repéré' ? 'selected' : ''}>Repéré</option>
+                                    <option value="Contacté" ${deal.status === 'Contacté' ? 'selected' : ''}>Contacté</option>
+                                    <option value="En cours" ${deal.status === 'En cours' ? 'selected' : ''}>En cours</option>
+                                    <option value="Commission encaissée" ${deal.status === 'Commission encaissée' ? 'selected' : ''}>Commission encaissée</option>
+                                </select>
+                            </div>
+
+                            <!-- Boutons d'action -->
+                            <div class="flex items-center gap-2">
+                                <button onclick="openPitchModal('${deal.id}')" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-forest-600 hover:bg-forest-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer">
+                                    <i class="ph-bold ph-chat-text"></i>
+                                    <span>Message d'approche</span>
+                                </button>
+                                <button onclick="deleteRadarDeal('${deal.id}')" title="Supprimer cette piste" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition cursor-pointer">
+                                    <i class="ph-bold ph-trash"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateDealStatus(dealId, newStatus) {
+            const deal = radarDeals.find(d => d.id === dealId);
+            if (!deal) return;
+            deal.status = newStatus;
+            saveRadarDeals();
+            renderRadarList();
+            if (newStatus === 'Commission encaissée') {
+                const gain = computeDealCommission(deal);
+                showToast(`Bravo ! Commission de +${gain} € ajoutée aux gains encaissés.`);
+            } else {
+                showToast(`Statut mis à jour : ${newStatus}`);
+            }
+        }
+
+        function deleteRadarDeal(dealId) {
+            radarDeals = radarDeals.filter(d => d.id !== dealId);
+            saveRadarDeals();
+            renderRadarList();
+            showToast('Opportunité retirée du radar.');
+        }
+
+        // Modale 1 : Ajout d'un bon plan
+        function openRadarModal() {
+            previewModalCommission();
+            document.getElementById('radarModal').classList.remove('hidden');
+        }
+
+        function closeRadarModal() {
+            document.getElementById('radarModal').classList.add('hidden');
+        }
+
+        function previewModalCommission() {
+            const val = Number(document.getElementById('dealCommForfait').value) || 15;
+            const clamped = Math.min(20, Math.max(10, Math.round(val)));
+            document.getElementById('modalCommPreview').textContent = `${clamped} € (forfait)`;
+        }
+
+        function handleNewRadarDeal(e) {
+            e.preventDefault();
+            const platform = document.querySelector('input[name="dealPlatform"]:checked').value;
+            const category = document.getElementById('dealCategory').value;
+            const location = document.getElementById('dealLocation').value.trim();
+            const title = document.getElementById('dealTitle').value.trim();
+            const budget = Number(document.getElementById('dealBudget').value) || 0;
+            const rawForfait = Number(document.getElementById('dealCommForfait').value) || 15;
+            const commForfait = Math.min(20, Math.max(10, Math.round(rawForfait)));
+            const linkOrRef = document.getElementById('dealLink').value.trim();
+            const description = document.getElementById('dealDesc').value.trim();
+
+            const defaultUrl = platform === 'Nextdoor'
+                ? 'https://fr.nextdoor.com/'
+                : platform === 'AlloVoisins'
+                    ? 'https://www.allovoisins.com/'
+                    : 'https://www.leboncoin.fr/c/services';
+
+            const isUrl = linkOrRef.startsWith('http://') || linkOrRef.startsWith('https://');
+
+            radarDeals.unshift({
+                id: 'd' + Date.now(),
+                platform,
+                category,
+                title,
+                description,
+                location,
+                budget,
+                commForfait,
+                status: 'Repéré',
+                link: isUrl ? linkOrRef : defaultUrl,
+                contactRef: !isUrl && linkOrRef ? linkOrRef : `Annonce ${platform}`,
+                timeLabel: 'Ajouté à l’instant'
+            });
+
+            saveRadarDeals();
+            e.target.reset();
+            document.getElementById('dealBudget').value = 80;
+            document.getElementById('dealCommForfait').value = '15';
+            closeRadarModal();
+            setPlatformFilter('all');
+            showToast(`Bon plan ${platform} ajouté (forfait ${commForfait} €).`);
+        }
+
+        // Modale 2 : Génération de message d'approche prêt à copier-coller
+        function openPitchModal(dealId) {
+            const deal = radarDeals.find(d => d.id === dealId);
+            if (!deal) return;
+
+            currentPitchDealId = dealId;
+            currentPitchAngle = 'direct';
+
+            const badge = document.getElementById('pitchPlatformBadge');
+            badge.textContent = `Réponse pour ${deal.platform} • ${deal.location}`;
+            badge.className = 'inline-block text-[11px] font-bold uppercase tracking-wider mb-0.5 text-forest-600';
+
+            document.getElementById('pitchDealTitle').textContent = deal.title;
+            const comm = computeDealCommission(deal);
+            document.getElementById('pitchCommBadge').textContent = `Gain visé : +${comm} €`;
+
+            const extLink = document.getElementById('pitchExternalLink');
+            extLink.href = deal.link || '#';
+
+            updatePitchAngleButtons();
+            generatePitchText();
+            document.getElementById('pitchModal').classList.remove('hidden');
+        }
+
+        function closePitchModal() {
+            document.getElementById('pitchModal').classList.add('hidden');
+        }
+
+        function switchPitchAngle(angle) {
+            currentPitchAngle = angle;
+            updatePitchAngleButtons();
+            generatePitchText();
+        }
+
+        function updatePitchAngleButtons() {
+            const btnDirect = document.getElementById('btnAngleDirect');
+            const btnBroker = document.getElementById('btnAngleBroker');
+            if (currentPitchAngle === 'direct') {
+                btnDirect.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-forest-600 text-white transition cursor-pointer';
+                btnBroker.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+            } else {
+                btnBroker.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-forest-600 text-white transition cursor-pointer';
+                btnDirect.className = 'py-2 px-3 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+            }
+        }
+
+        function generatePitchText() {
+            const deal = radarDeals.find(d => d.id === currentPitchDealId);
+            if (!deal) return;
+
+            const textarea = document.getElementById('pitchTextarea');
+            if (currentPitchAngle === 'direct') {
+                textarea.value = `Bonjour,\n\nJe viens de voir votre demande sur ${deal.platform} concernant "${deal.title}" (${deal.location}).\nJe suis disponible du lundi au samedi de 09h à 19h pour m'en occuper avec sérieux et efficacité (budget estimé : ${deal.budget} € ; tarifs variables le dimanche et les jours fériés).\n\nQuand seriez-vous disponible pour que l'on fixe le créneau ?\n\nBien cordialement,\nCan I Help U — canhelpu75@outlook.fr`;
+            } else {
+                textarea.value = `Bonjour,\n\nSuite à votre annonce sur ${deal.platform} pour "${deal.title}" sur ${deal.location}, je peux vous mettre en relation rapidement avec un intervenant local fiable et disponible du lundi au samedi de 09h à 19h (budget estimé : ${deal.budget} € ; tarifs variables le dimanche et les jours fériés).\n\nSouhaitez-vous que je vous transmette ses coordonnées ?\n\nBien cordialement,\nCan I Help U — canhelpu75@outlook.fr`;
+            }
+        }
+
+        function copyPitchAndMarkContacted() {
+            const textarea = document.getElementById('pitchTextarea');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error(err);
+            }
+
+            const deal = radarDeals.find(d => d.id === currentPitchDealId);
+            if (deal && deal.status === 'Repéré') {
+                deal.status = 'Contacté';
+                saveRadarDeals();
+                renderRadarList();
+            }
+
+            closePitchModal();
+            showToast('Message copié ! Piste passée en statut « Contacté ».');
+        }
+
+        // 7. Formulaire de contact principal
+        function handleMainContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const service = document.getElementById('contactService').value;
+
+            document.getElementById('confirmSenderName').textContent = name;
+            document.getElementById('confirmServiceName').textContent = service;
+
+            document.getElementById('mainContactForm').classList.add('hidden');
+            document.getElementById('mainContactSuccess').classList.remove('hidden');
+            showToast('Votre message a bien été envoyé !');
+        }
+
+        function resetMainContactForm() {
+            document.getElementById('mainContactForm').reset();
+            document.getElementById('mainContactForm').classList.remove('hidden');
+            document.getElementById('mainContactSuccess').classList.add('hidden');
+        }
+
+        // Mentions légales
+        function openLegalModal() {
+            document.getElementById('legalModal').classList.remove('hidden');
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legalModal').classList.add('hidden');
+        }
+
+        // Notification toast
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
